@@ -1,9 +1,7 @@
 \subsection{Framework Architecture}
 \label{sec:architecture}
 
-The framework separates \emph{what} is modeled from \emph{how} a specific city supplies it. A common computational core defines the territorial model, the routing procedure, and the indicator set, while everything that varies across municipalities — data paths, penalty parameters, and scenario composition — is declared in configuration. The core is organized into modules with distinct responsibilities: \texttt{grid} and \texttt{network} build the spatial support, \texttt{pois} and \texttt{environment} load destinations and environmental layers, \texttt{penalties} rewrites edge costs, \texttt{routing} computes distance matrices, and \texttt{demographics} and \texttt{indicators} produce the socioeconomic and accessibility measures. A new city requires no change to these modules, only a new configuration file, and the comparison between a typical and a conditioned scenario follows from the same implementation.
-
-Figure~\ref{fig:framework} summarizes the flow. The left panel shows the network under the typical scenario, with its original travel costs. The central panel shows the penalization mechanism, which uses environmental data to rewrite the cost of the mobility infrastructure. The right panel shows the conditioned scenario, where longer edges represent the added time or cost caused by the disruption.
+\mth{To determine how environmental conditions affect access to everyday services, the framework compares accessibility for the same origins and destinations under typical and conditioned travel costs. Figure~\ref{fig:framework} illustrates this comparison. The left panel shows accessibility under typical conditions. The center shows how environmental layers are translated into changes to the travel network. The right panel shows accessibility after travel times are recalculated on the conditioned network.}
 
 \begin{figure}[H]
   \centering
@@ -11,6 +9,8 @@ Figure~\ref{fig:framework} summarizes the flow. The left panel shows the network
   \caption{Modeling flow for accessibility scenarios. Edges lengthen as their travel cost increases, so the geometry in the right panel encodes the effect of the disruption rather than the physical street layout.}
   \label{fig:framework}
 \end{figure}
+
+\mth{The framework uses the same data model, routing procedure, and accessibility indicators across cities. Each application passes its input data, environmental layers, and cost modification rules through the library interface. The \texttt{grid} and \texttt{network} modules represent the territory and its pedestrian network, while \texttt{pois} and \texttt{environment} load destinations and environmental layers. The \texttt{penalties} module updates edge costs, \texttt{routing} computes travel times, and \texttt{indicators} summarizes accessibility in each scenario. The \texttt{demographics} module can associate population data with grid cells for population-based indicators.}
 
 \subsubsection{Territorial Modeling}
 \label{subsec:territorial_modelling}
@@ -23,5 +23,3 @@ The urban territory is assembled from four data types that differ in geometry, r
   \item[Street network.] The mobility infrastructure is structured as a spatial graph, with vertices at intersections and edges along street segments whose initial base weight is travel time. Each cell centroid is attached to the nearest network vertex, and a maximum snap distance discards cells whose centroid lies too far from the network — a parameter that prevents a cell in an unmapped area from being routed through a vertex several kilometers away. Because this threshold removes cells from the analysis, it must be reported alongside the results.
   \item[Environmental layers.] Spatial layers that may be continuous, such as raster images, or discrete, such as vector polygons, mapping the climate or environmental phenomena under evaluation. A single scenario may stack several such layers. They are overlaid on the street network to adjust the travel cost of affected edges, as described in Section~\ref{sec:penalization}.
 \end{description}
-
-A fifth input completes the model. \textbf{Demographic and socioeconomic data} characterize the resident population — density, income, and schooling — and come from official censuses. These data are published in irregular administrative units such as census tracts, which do not align with the analysis grid, so each tract attribute is transferred to the cells by area-weighted mean: a cell receives the average of the tract values covering it, weighted by the intersected area. Population is interpolated by density instead, which conserves totals across cells. Where a tract has no value, its area is excluded from the denominator, so a cell partially covered by suppressed data is not diluted toward zero.

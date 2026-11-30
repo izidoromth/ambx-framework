@@ -3,7 +3,7 @@
 \usepackage{sbc-template}
 % \usepackage{hyperref}
 \usepackage{graphicx,url}
-\usepackage[brazil]{babel}
+\usepackage[main=english,brazil]{babel}
 % \usepackage[latin1]{inputenc}
 \usepackage{acro}
 \usepackage[utf8]{inputenc}
@@ -19,7 +19,7 @@
 \pagenumbering{arabic} % Formato 1, 2, 3...
 
 \newcommand{\ric}[1]{\textcolor{magenta}{#1}}
-\newcommand{\mth}[1]{\textcolor{red}{#1}}
+\DeclareRobustCommand{\mth}[1]{{\color{red!70!black}\large #1}}
 \newcommand{\hide}[1]{}
 
 \DeclareAcronym{ippuc}{
@@ -91,14 +91,15 @@
   \email{matheusalmeida@alunos.utfpr.edu.br,\{luders,lcjunior\}@utfpr.edu.br}
 }
 
-\begin{document} 
+\begin{document}
+\raggedbottom
 
 \maketitle
 
 \begin{abstract}
-This work presents a framework for assessing short-distance accessibility under climate disruptions in the urban travel network. The city is modeled as a discrete spatial system composed of a grid of territorial units, a set of points of interest, and a travel network structured as a weighted graph. The framework estimates access times to everyday services under two scenarios: the typical network topology and a topology conditioned by environmental variables. In the conditioned scenario, edge weights are rewritten by a cost modifier that represents the effect of the environmental layer on mobility, admitting penalization, attenuation, or interdiction. The modifier handles continuous layers, such as land surface temperature, and discrete layers, such as geological risk polygons, and composes several layers either sequentially or jointly. Comparing the accessibility indicators obtained in the two scenarios, together with socioeconomic data, shows how the disruption alters access patterns and how the change distributes across the territory.
+This work presents a framework for assessing short-distance accessibility under climate disruptions in the urban travel network. The city is modeled as a discrete spatial system composed of a grid of territorial units, a set of points of interest, and \mth{a weighted graph representing the travel network}. The framework estimates access times to everyday services under two scenarios: \mth{a typical scenario and a scenario in which environmental variables modify edge traversal costs or remove edges from the network}. In the conditioned scenario, edge weights are rewritten by a cost modifier that represents the effect of the environmental layer on mobility, admitting penalization, attenuation, or interdiction. The modifier handles continuous layers, such as land surface temperature, and discrete layers, such as geological risk polygons, and composes several layers either sequentially or jointly. \mth{The framework allows} comparing the accessibility indicators obtained in the two scenarios. Together with socioeconomic data, \mth{this analysis can show} how the disruption alters access patterns and how the change distributes across the territory.
 
-The framework is applied to two Brazilian state capitals, one carrying a continuous conditioning layer and the other discrete polygons. The comparison separates the loss of access from the increase in travel time, and a socioeconomic deprivation index built from three census variables locates the change within each city.
+\mth{The case studies demonstrate that the framework can be configured for different cities and environmental scenarios. In Curitiba, it combined a temperature-dependent penalty with attenuation from vegetation cover, while in Porto Alegre it used geological risk classes to model flood delays and landslide closures. By configuring how each environmental variable affects the network, the framework can represent both changes in travel time and loss of access.}
 \end{abstract}
      
 % \begin{resumo}

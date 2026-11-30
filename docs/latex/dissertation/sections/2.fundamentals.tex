@@ -7,7 +7,7 @@ This section defines urban accessibility, describes how it is computed over a tr
 
 In urban and transport studies, urban accessibility describes how easily opportunities — services, jobs, facilities, and activities — can be reached from an origin. Unlike mobility, which is observed movement, accessibility is a structural property of the urban system: it depends on where opportunities are located, on how the network connects origins and destinations, and on which impedances (costs) are imposed on travel~\cite{Handy1997Measuring}. Accessibility is therefore usually treated as a measure of access potential rather than a direct measure of realized trips.
 
-Formally, the territory is represented by a set of origins $O$ — territorial cells, tract centroids, blocks, or residence points — and a set of destinations $D$ (points of interest, POIs). A cost function $c(o,d)$ assigns to each pair $(o,d)$ the minimum travel cost between $o \in O$ and $d \in D$~\cite{Miller1999Measuring}. In network-based applications this cost is typically obtained by shortest-path algorithms over a travel graph, using walking or cycling time, and it provides the basis for indicators that are comparable across areas and scenarios.
+\mth{Let $O$ denote the set of origins and $D$ the set of destinations, or points of interest (POIs). For each origin $o \in O$ and destination $d \in D$, $c(o,d)$ denotes the minimum travel cost from $o$ to $d$~\cite{Miller1999Measuring}.} In network-based applications this cost is typically obtained by shortest-path algorithms over a travel graph, using walking or cycling time, and it provides the basis for indicators that are comparable across areas and scenarios.
 
 Although often expressed as time or distance, $c(o,d)$ is better understood as a composite impedance that also captures comfort, safety, physical effort, and route reliability~\cite{Puello2016Integration}. This matters for short-distance active mobility~\cite{Cook2022More}, where the experience of the route and local conditions — slope, crossings, sidewalk quality, exposure to sun, rain, or wind, and the presence of flooding — can alter the viability of a trip even when the network geometry is unchanged. Climate disruptions can thus enter the problem as changes to the generalized travel cost, rather than only as binary segment closures.
 
@@ -35,19 +35,19 @@ In the broader conceptual frame, accessibility results from the interaction of l
 To compute urban accessibility to everyday services, \cite{Bruno2024} use a set of territorial and inequality indicators over a regular spatial grid as the minimum unit of analysis.
 
 \begin{description}
-  \item[PTh (Proximity Time per territorial unit).] Mean time required to reach the $k$ nearest points of interest of a service category \ric{$i$}? from each territorial cell:
+  \item[PTh (Proximity Time per territorial unit).] \mth{Mean travel time from each territorial cell $o$ to the $k$ nearest points of interest in a given service category:}
 \begin{equation}
-    PTh_i = \frac{1}{k} \sum_{d \in D_k(i)} c(i,d),
+    PTh_o = \frac{1}{k} \sum_{d \in D_k(o)} c(o,d),
 \end{equation}
-\noindent where $D_k(i)$ is the set of the $k$ nearest POIs and $c(i,d)$ is the minimum travel time over the network. The parameter $k$ is adjustable: $k=1$ for emergency health care, $k=2$ or $k=3$ for education and retail. Lower PTh values indicate greater accessibility. Computed per cell, PTh forms a spatial layer that reveals territorial gradients and patterns of opportunity concentration.
+\noindent where $D_k(o)$ is the set of the $k$ nearest POIs in the given service category, and $c(o,d)$ is the minimum travel time from cell $o$ to POI $d$. The parameter $k$ is adjustable: $k=1$ for emergency health care, $k=2$ or $k=3$ for education and retail. Lower PTh values indicate greater accessibility. Computed per cell, PTh forms a spatial layer that reveals territorial gradients and patterns of opportunity concentration.
 
   \item[G index (accessibility inequality).] Gini coefficient measuring how accessibility is distributed across territories or socioeconomic groups. It ranges from 0 (perfect equality) to 1 (maximum inequality). Higher values indicate greater concentration of poor accessibility in specific segments of the population. The index is particularly useful for comparing how the accessibility distribution shifts between scenarios, revealing whether environmental disruptions amplify or reduce inequalities.
 
   \item[F15 (share of the population in 15-minute zones).] Proportion of the resident population in cells where PTh $\leq$ 15 minutes:
 \begin{equation}
-    F15 = \frac{\sum_i p_i \cdot \mathbb{1}(PTh_i \leq 15)}{\sum_i p_i} \times 100\%,
+    F15 = \frac{\sum_{o \in O} p_o \cdot \mathbb{1}(PTh_o \leq 15)}{\sum_{o \in O} p_o} \times 100\%,
 \end{equation}
-\noindent where $\mathbb{1}(\cdot)$ is an indicator function and $p_i$ is the resident population in territorial unit $i$. Unlike PTh, F15 is binary — inside or outside the threshold — and complements it in assessing population coverage under the 15-minute city model.
+\noindent where $\mathbb{1}(\cdot)$ is an indicator function and $p_o$ is the resident population in territorial cell $o$. Unlike PTh, F15 is binary — inside or outside the threshold — and complements it in assessing population coverage under the 15-minute city model.
 \end{description}
 
 \subsection{Mobility Graphs and Networks}
@@ -65,6 +65,8 @@ with $p \in \mathcal{P}(o,d)$, the set of feasible paths between $o$ and $d$. Al
 Changes in travel conditions are represented in the network either as continuous impedance changes or as circulation restrictions that make certain segments unavailable. Both modify the feasible paths between origins and destinations, and therefore the estimated minimum costs. A pair $(o,d)$ may even become unreachable.
 
 Evaluating origins and destinations on the network also requires defining how these points connect to the graph. In urban applications, POIs and origins given by zone or territorial-unit centroids are typically snapped to the nearest node or segment, or connected by artificial edges that represent local access to the network. Though operational, this step influences the estimated minimum costs and must be consistent across scenarios to preserve comparability.
+
+\mth{To compute travel times, the framework uses the network node nearest to each cell centroid as the trip origin and the node nearest to each POI as the destination. It excludes cells whose centroids are farther than a specified distance from the nearest node to avoid representing them by distant points on the network. The remaining origins and destinations stay fixed across scenarios. When edge costs change or links are closed, the shortest path between the same two nodes can become longer, take a different route, or cease to exist.}
 
 \subsection{Related Work}
 
@@ -84,6 +86,8 @@ In contrast to these binary-removal approaches, recent studies have shown that c
 
 Urban accessibility is traditionally evaluated by metrics that privilege aggregate network efficiency and disregard socio-spatial inequalities. \cite{FolGallez2014} show that this approach fails to capture barriers faced by vulnerable populations. Recent studies therefore adopt coverage measures within 15-minute zones combined with inequality indicators such as the Gini index \cite{Bruno2024}. This work follows that direction by examining intra-urban clusters with similar access times and socioeconomic conditions, investigating how climate disruptions amplify pre-existing inequalities.
 
+\mth{In Curitiba, \cite{sbbd_estendido} used regression and spatial clustering to examine how walking times to urban services relate to socioeconomic conditions. That study characterized inequalities in everyday access. The present work extends this inquiry by comparing typical and environmentally conditioned scenarios to examine how those conditions relate to changes in access.}
+
 Recent studies have begun to integrate environmental analysis with equity within 15-minute zones. \cite{smartcities8020053} examine disparities in air pollution exposure within 15-minute zones in New York, revealing how low-income and Black communities experience significantly higher pollutant levels in their walking ranges, which demonstrates the importance of integrating network analysis with socioeconomic equity.
 
 Along the same lines, studies have begun to investigate how acute climate disruptions interact with social vulnerability within 15-minute zones. \cite{Shartova2024} investigated thermal vulnerability in Moscow during the 2021 heat waves, revealing that areas with high thermal stress do not necessarily coincide with high social vulnerability, and that new residential zones with little green infrastructure are the most vulnerable. None of these works, however, examines how climate disruptions degrade accessibility to essential services by comparing scenarios, nor incorporates continuous cost functions that reflect how pedestrians experience environmental degradation — gaps this work addresses.
@@ -92,40 +96,41 @@ To measure inequalities, \cite{PRITCHARD2019386} use the Gini coefficient and ap
 
 \subsubsection{Comparative Synthesis of the Literature}
 
-\hide{\ric{Precisa citar e explicar a Tabela~\ref{tab:trabalhos_relacionados} no texto. Por exemplo, a Tabela~\ref{tab:trabalhos_relacionados} resume alguns dos trabalhos relacionados segundo o tipo de interdição da malha viária causada pela condição ambiental. Neste caso, pode haver a simples interdição ou uma penalização de caminhos... Além disso, os trabalhos podem considerar ou não a condição econômica da população afetada.}}
+\mth{Table~\ref{tab:trabalhos_relacionados} distinguishes how related studies model environmental effects, what scenarios they compare, whether they examine socioeconomic differences, and what type of contribution they make. For example, \cite{Tomasiello2026Congestion} compare access to jobs under peak traffic and free-flow conditions and examine how the losses vary by income. Studies of floods and earthquakes examine how road closures affect access, whereas \cite{smartcities8020053} estimate exposure to air pollution within areas reachable on foot.}
 
-Table~\ref{tab:trabalhos_relacionados} summarizes the reviewed works by the type of environmental effect modeled on the road network, their treatment of typical and conditioned scenarios, and whether they include socioeconomic analysis. Much of the literature represents environmental disruptions as binary interdiction of network segments, producing abrupt cuts in connectivity and accessibility. Other studies model continuous penalties on travel cost, capturing gradual variation without complete disconnection of the graph. Explicit association between accessibility differences, environmental conditions, and socioeconomic variables remains infrequent. This work advances by combining continuous cost penalization, comparative scenario analysis, and integration with socioeconomic indicators, extending the capacity to identify territorial vulnerabilities under climate disruption.
+\mth{The contribution of this work is to make environmental effects on pedestrian accessibility configurable in a Python library. Users specify the environmental layers and the rules that translate them into higher traversal costs, lower costs, or closures. The case studies demonstrate how these rules support comparisons between typical and conditioned scenarios and how the resulting changes in access can be examined alongside socioeconomic indicators.}
 
 \begin{table}[H]
 \centering
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Comparison of related work on urban accessibility, disruption, and equity}
 \label{tab:trabalhos_relacionados}
-\begin{tabularx}{\linewidth}{|>{\centering\arraybackslash}p{3.7cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}p{3cm}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}X|}
-\hline
+\begin{tabularx}{\linewidth}{@{}l>{\centering\arraybackslash}p{1.35cm}*{2}{>{\raggedright\arraybackslash}X}>{\centering\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
 \textbf{Reference} &
-\textbf{Network/graph} &
-\textbf{Environmental effect on network} &
-\textbf{Typical vs. conditioned} &
-\textbf{Socioecon. analysis} \\
-\hline
-\cite{Bruno2024}           & Yes          & N/A                   & No           & No \\\hline
-\cite{Loreti2022}          & Yes          & Interdiction          & Yes          & No \\\hline
-\cite{Abenayake2022An}     & Yes          & Interdiction          & Yes          & No \\\hline
-\cite{Shartova2024}        & No           & N/A                   & No           & Yes \\\hline
-\cite{smartcities8020053}  & Yes          & Exposure              & No           & Yes \\\hline
-\cite{Bono2011A}           & Yes          & Interdiction          & Yes          & No \\\hline
-\cite{PRITCHARD2019386}    & Yes          & Penalization          & No           & Yes \\\hline
-\textbf{This work}         & \textbf{Yes} & \textbf{Penalization} & \textbf{Yes} & \textbf{Yes} \\\hline
+\textbf{Network} &
+\textbf{Env. effect} &
+\textbf{Scenario comparison} &
+\textbf{Socioecon. analysis} &
+\textbf{Type of contribution} \\
+\midrule
+\cite{Bruno2024} & Yes & N/A & Service redistribution & No & Framework and web platform \\
+\cite{Loreti2022} & Yes & Interdiction & Baseline vs. flood & No & Network-based method \\
+\cite{Abenayake2022An} & Yes & Interdiction & Baseline vs. flood & No & Methodological framework \\
+\cite{Shartova2024} & No & N/A & None & Yes & Vulnerability assessment \\
+\cite{smartcities8020053} & Yes & Exposure & None & Yes & Methodological framework \\
+\cite{Bono2011A} & Yes & Interdiction & Intact vs. damaged & No & Network-based method \\
+\cite{PRITCHARD2019386} & Yes & N/A & Travel modes & Yes & Applied study \\
+\cite{Tomasiello2026Congestion} & Yes & N/A & Peak vs. free flow & Yes & Applied study with replication code \\
+\midrule
+\textbf{This work} & Yes & Penalty, attenuation, closure & Typical vs. conditioned & Yes & \textbf{Computational framework} (Python library) \\
+\bottomrule
 \end{tabularx}
 
 \vspace{0.4em}
 \begin{minipage}{0.98\linewidth}
 \footnotesize
-\textit{Notes:}
-% (1) \textbf{Interdição}: a condição ambiental remove/fecha segmentos, alterando a conectividade do grafo.
-% (2) \textbf{Penalização}: a condição ambiental repondera continuamente o custo das arestas (ex.: aumento de tempo/esforço), afetando rotas e acessibilidade sem necessariamente desconectar a rede.
-(1) \textbf{Exposure}: the environmental condition is a continuous attribute attached to segments and aggregated as an exposure metric within a reachable area (e.g., 15 min), without altering the cost or travel time used for routing.
-(2) \textbf{N/A}: the study does not incorporate an environmental condition into network modeling.
+\textit{Notes.} Scenario comparison refers to contrasts between modeled network conditions, travel modes, or service layouts. Exposure denotes an environmental attribute evaluated within a reachable area without changing routing costs. N/A indicates that the study does not model environmental exposure or an environmental disruption on the network. Socioeconomic analysis refers to relating accessibility or exposure to socioeconomic characteristics.
 \end{minipage}
 \end{table}

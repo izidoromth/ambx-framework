@@ -1,101 +1,46 @@
-# Próximos Passos — ambx
+# Próximos passos da dissertação
 
-> **Foco atual: fechamento do artigo final.** Todas as seções estão redigidas em
-> inglês. O que resta é revisão de texto, pendências de figura e a dívida técnica
-> parada. Tudo abaixo da seção "Dívida técnica (adiada)" fica parado até a
-> submissão.
+Checklist único para a revisão antes da banca. Os caminhos de seções são relativos a `docs/latex/dissertation/sections/`. A redação segue as [diretrizes](diretrizes-redacao.md) e as [decisões do projeto](decisoes.md).
 
-## Redação do artigo final
+## Resultados, mapas e interpretação
 
-Tradução para o inglês, seção por seção, com aprovação a cada etapa. Ordem de trabalho:
+- [ ] **Padronizar indicadores (5.1–5.3).** Apresentar PTh, F15 e G por categoria de serviço e cenário, com tabelas comparáveis para as duas cidades. Usar os resultados do workflow: a tabela de Porto Alegre no ZIP repete Curitiba, a de `thermal_demo` tem valores provisórios e os dois cenários típicos usam o mesmo rótulo. Definir a agregação de cada indicador antes de incluir médias. Para cenários com interdição, explicitar a base de células comparadas e manter perda de acesso separada do aumento de tempo.
+- [ ] **Melhorar mapas (5.1).** Regenerar a figura térmica com melhor resolução e testar ampliações onde o padrão é difícil de ler. Mostrar a camada vegetal usada no modelo junto ao mapa da redução do atraso, com recorte comparável. Reescrever as afirmações sobre calor, distância e vegetação conforme o que os mapas sustentarem. Traduzir títulos em português nos scripts geradores.
+- [ ] **Rever correlação e regressão (5.4–5.5 e discussão).** Distinguir magnitude de Spearman de significância estatística. Relatar o R² ajustado e limitar a interpretação dos coeficientes à capacidade explicativa dos modelos. Decidir se vale testar densidade populacional como controle.
+- [ ] **Decidir material complementar.** Avaliar mapa ou histograma dos eixos do SDI e se os painéis LISA dos cenários demonstrativos entram no apêndice.
 
-- [x] `1.introduction`
-- [x] `2.fundamentals`
-- [x] `3.methodology` (abertura)
-- [x] `3.1.architecture`
-- [x] `3.2.penalization`
-- [x] `3.3.applicability`
-- [x] `4.case_studies`
-- [x] `5.results` (6 subseções em `sections/5.subsections/`)
-- [x] `6.discussion`
-- [x] `7.conclusion`
+## Método, dados e reprodutibilidade
 
-Ao traduzir cada seção, resolver de passagem os itens de conteúdo já mapeados:
+- [ ] **Detalhar a metodologia (3).** Indicar os insumos, fontes possíveis, pré-processamento e algoritmos, com remissão às subseções. Informar onde o ambx está disponível e quais versões, dados, configurações e comandos permitem reproduzir os dois estudos.
+- [ ] **Desenhar o mecanismo (3.2).** Mostrar aresta, amostragem raster e vetorial, valor amostrado, função de penalização, composição de camadas e agregação na aresta. Identificar e citar o algoritmo de menor custo usado nas execuções.
+- [ ] **Documentar fontes (4).** Criar uma seção própria para origem, versão ou data e papel dos insumos. Conferir as referências do OSM, Landsat 8/9 (`ST_TRAD`), inventário vegetal do IPPUC, SGB/CPRM (já há citação do zoneamento), GeoPOA e Censo 2022. Incluir a referência metodológica de Moran bivariado na análise socioeconômica.
+- [ ] **Explicitar o SDI (4).** Descrever fórmula e campos censitários de cada eixo, transformações, inversão da renda, normalização por município, pesos iguais e interpolação após o cálculo no setor. Explicar como o analfabetismo dos responsáveis pelos domicílios representa a dimensão educacional e quais são os limites dessa proxy.
+- [ ] **Revisar aplicabilidade (3.3).** Discutir o desenho com a orientação e avaliar, se houver tempo, um cenário que exerça a combinação raster + vetor.
+- [ ] **Completar limitações (6).** Discutir granularidade temporal (dias e horários), a direção esperada do viés da calibração térmica em adultos jovens saudáveis e a escolha de um único evento no cenário de deslizamento.
 
-- [ ] **Enquadramento em computação aplicada / ciência de dados** — em toda seção, demonstrar o caráter computacional (modelo de dados, algoritmo, pipeline reprodutível, quantificação) sem declarar isso explicitamente. Ver `diretrizes-redacao.md`.
-- [x] `5.results`: reescrita com os cenários de Curitiba e Porto Alegre. O SBBd não entra na seção — será apêndice.
-- [x] `5.results`: distribuição do delta apresentada, não só os agregados.
-- [x] `6.discussion`: LST ≠ T_ar; velocidade calibrada em câmara; premissa de manutenção do deslocamento a pé.
-- [x] `6.discussion`: classe de risco do SGB-CPRM declarada como hipótese de aplicabilidade.
-- [x] `6/7`: deslizamento interrompe apenas Alta e Média; classe Baixa livre por decisão conservadora.
+## Redação e acabamento
 
-Pendências de texto (revisão do artigo):
+- [ ] **Resumo e introdução.** Rever `travel network` no resumo. Conferir 70%, 1% e 62% contra `BRAND2021102764`. Decidir como explicitar a contribuição para a discussão de equidade e destacar a modelagem e composição dos efeitos ambientais como contribuição própria. Evidenciar o caráter computacional ao longo do texto.
+- [ ] **Notação e comentários (2, 4 e 5).** Integrar o índice de categoria ao PTh e retirar `\ric{$i$}?`. Distinguir o número de POIs do coeficiente térmico, por exemplo usando `k` e `\beta_T`. Retirar a anotação oculta sobre a tabela de trabalhos relacionados, que já está explicada no texto.
 
-- [ ] Endereçar os 9 comentários do orientador anotados no Overleaf.
-      Lista completa em `comentarios-orientador.md`. Cinco seguem abertos
-      (3.methodology sem detalhe técnico, figura da 3.2, citação do
-      least-cost path, frase de equidade na intro, item "camadas aditivas"
-      como contribuição).
+O histórico da rodada antiga fica em [comentarios-orientador.md](comentarios-orientador.md). A troca para *Applicability* e a apresentação de resultados observados já estão atendidas. A rodada atual veio de `MatheusIzidoroDissertacao.zip`.
 
-- [ ] Títulos de figuras e tabelas ainda em português; traduzir junto com os
-      scripts que os geram (`workflow/scripts/ambx_stage.py`,
-      `scripts/analysis/*`), para que a regeneração não reintroduza o português.
-- [ ] `1.introduction`: confirmar os números do primeiro parágrafo (70\%, 1\%,
-      62\%) contra `BRAND2021102764`.
-- [ ] `6.discussion`: decidir se a regressão passa a controlar por densidade
-      populacional. Hoje não controla — apontado em revisão externa.
-- [ ] `6.discussion`: explicar a direção esperada do viés ao aplicar o
-      coeficiente de Horiuchi (adultos jovens saudáveis) à população geral.
-- [ ] `6.discussion`: justificar o recorte de evento único no cenário de
-      deslizamento.
-- [ ] `5.6.lisa`: os painéis de Curitiba mostram apenas `thermal` e
-      `thermal+green`; decidir se os cenários `demo` entram como apêndice.
+## Ajustes de implementação a avaliar depois da revisão
 
-Revisão pendente:
-
-- [ ] `3.3.applicability`: o desenho de aplicabilidade ainda não foi validado
-      pelo orientador.
-- [ ] `3.3.applicability`: a representação mista (raster + vetor) é suportada
-      mas não exercitada por nenhum cenário. Rodar um cenário que combine as
-      duas, se houver tempo.
-- [ ] Renomear os cenários no YAML e no Snakefile para coincidir com o texto
-      (`inundacao` → `flood`, `movimento_massa` → `landslide`, `combinado` →
-      `flood_landslide`, `lst*` → `thermal*`) e reprocessar os resultados.
-      Hoje o texto usa os nomes em inglês e os artefatos em português, o que
-      exige tradução manual em toda tabela.
-- [ ] Permitir que a lib receba POIs de camadas GIS independentes, para corrigir
-      a assimetria de cobertura do OpenStreetMap entre as cidades.
-- [ ] `scripts/analysis/summarize_indicators.py`: `comparison_basis` e as
-      colunas `_shared` de `deltas.csv` foram criadas para comparar cenários
-      de Porto Alegre com universos de células diferentes. Revisar se a
-      nomenclatura comunica isso sem consultar o código.
-
-Comentários da banca a endereçar antes da submissão:
-
-- [x] Formalizar os requisitos para aplicar o framework em outras cidades (Seção 3.3).
-- [x] Justificar os parâmetros das funções de penalização, com exemplos dos
-      estudos de caso (Seção 4).
-- [ ] Discutir a granularidade temporal das análises (dias e horários).
-- [x] Explicar a escolha e o impacto da distância de 200 m (Seções 3.1 e 3.3).
-- [ ] Decidir sobre o mapa ou histograma dos eixos do SDI. A distribuição do
-      eixo de analfabetismo foi citada em versão anterior da Seção 5.5 e
-      removida por falta de suporte visual; o dado nunca foi apresentado.
+- Alinhar nomes de cenários no YAML e Snakefile aos do texto e reprocessar.
+- Permitir POIs de fontes GIS independentes para tratar diferenças de cobertura.
+- Rever os nomes `comparison_basis` e `_shared` na exportação de indicadores.
 
 ## Dívida técnica (adiada — fazer por último)
 
-- `except Exception` em `access_loss_maps.py`, `delta_time_maps.py`,
-  `lisa_ids_delta.py` e `ambx_stage.py` (5 ocorrências, `BLE001`): captura
-  ampla demais, pode engolir falhas de projeção.
+- `except Exception` em `access_loss_maps.py`, `delta_time_maps.py`, `lisa_ids_delta.py` e `ambx_stage.py` (5 ocorrências, `BLE001`): captura ampla demais, pode engolir falhas de projeção.
 - `lisa_ids_delta.py:74`: variável `fig` desempacotada e não usada (`RUF059`).
-- 7 avisos `I001` (imports desordenados) em `scripts/analysis/` e
-  `workflow/scripts/ambx_stage.py`: `ruff check --fix` resolve.
+- 7 avisos `I001` (imports desordenados) em `scripts/analysis/` e `workflow/scripts/ambx_stage.py`: `ruff check --fix` resolve.
 - Nenhum teste cobre os 5 scripts de análise adicionados ao workflow.
 
 ## Implementação (pausada)
 
 - Definir `run_config`/metadados de cada execução.
 - Registrar proveniência do raster LST (produto, sensor, data, resolução).
-- Auditar riscos técnicos de `avaliacao-execucao-qualificacao.md` §5:
-  `comparison` não conta pares perdidos; `routing.py` sem guard `__main__`;
-  aresta colinear à borda em `_segment_factors`.
+- Auditar riscos técnicos de `avaliacao-execucao-qualificacao.md` §5: `comparison` não conta pares perdidos; `routing.py` sem guard `__main__`; aresta colinear à borda em `_segment_factors`.
 
