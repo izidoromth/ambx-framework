@@ -1,12 +1,12 @@
 \subsection{Framework Architecture}
 \label{sec:architecture}
 
-\mth{To determine how environmental conditions affect access to everyday services, the framework compares accessibility for the same origins and destinations under typical and conditioned travel costs. Figure~\ref{fig:framework} illustrates this comparison. The left panel shows accessibility under typical conditions. The center shows how environmental layers are translated into changes to the travel network. The right panel shows accessibility after travel times are recalculated on the conditioned network.}
+\mth{Figure~\ref{fig:framework} gives an overview of how the framework models pedestrian access under different environmental conditions. The left panel shows the network with its typical travel costs. The center panel illustrates how environmental conditions can change traversal costs or lead to closures. The right panel shows the resulting conditioned network. For each network, the framework computes travel times between origins and destinations and derives accessibility indicators from those times.}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=1\textwidth]{figs/framework.pdf}
-  \caption{Modeling flow for accessibility scenarios. Edges lengthen as their travel cost increases, so the geometry in the right panel encodes the effect of the disruption rather than the physical street layout.}
+  \caption{Overview of the framework. Environmental layers can modify traversal costs or close links in the typical network to produce the conditioned network. The center panel illustrates a heat penalty that increases the traversal time of one edge from 60 to 64.8 seconds. The framework computes origin--destination travel times and accessibility indicators for both scenarios.}
   \label{fig:framework}
 \end{figure}
 
@@ -23,3 +23,5 @@ The urban territory is assembled from four data types that differ in geometry, r
   \item[Street network.] The mobility infrastructure is structured as a spatial graph, with vertices at intersections and edges along street segments whose initial base weight is travel time. Each cell centroid is attached to the nearest network vertex, and a maximum snap distance discards cells whose centroid lies too far from the network — a parameter that prevents a cell in an unmapped area from being routed through a vertex several kilometers away. Because this threshold removes cells from the analysis, it must be reported alongside the results.
   \item[Environmental layers.] Spatial layers that may be continuous, such as raster images, or discrete, such as vector polygons, mapping the climate or environmental phenomena under evaluation. A single scenario may stack several such layers. They are overlaid on the street network to adjust the travel cost of affected edges, as described in Section~\ref{sec:penalization}.
 \end{description}
+
+\mth{Consider a hexagonal cell and two clinics. The cell centroid is the origin, and the clinics are candidate destinations in the health category. The framework attaches these three points to their nearest vertices in the pedestrian graph. Suppose the least-cost routes take four minutes to the first clinic and five minutes to the second under typical conditions. If a flood polygon intersects an edge and the scenario closes that edge, the shortest remaining route to the first clinic may take six minutes. The second clinic then becomes the closest in travel time, even though the cell and both clinics remain in the same locations.}
