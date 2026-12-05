@@ -51,8 +51,9 @@ To compute urban accessibility to everyday services, \cite{Bruno2024} use a set 
 \end{description}
 
 \subsection{Mobility Graphs and Networks}
+\label{sec:mobility_graphs}
 
-The minimum cost $c(o,d)$ is generally obtained from a travel network represented as a weighted graph $G=(V,E)$. Vertices $V$ correspond to decision points in the street network, such as intersections and topological nodes, while edges $E$ represent traversable segments: streets, passages, and connections. Each edge $e \in E$ carries a weight $w(e)$ that encodes the effort required to cross it.
+\mth{The minimum cost $c(o,d)$ is generally obtained from a travel network represented as a weighted graph $G=(V,E,w)$.} Vertices $V$ correspond to decision points in the street network, such as intersections and topological nodes, while edges $E$ represent traversable segments: streets, passages, and connections. \mth{The weight function $w: E \to \mathbb{R}^+$ assigns each edge the effort required to cross it.}
 
 The network is often treated as undirected, assuming that travel along a segment costs the same in both directions. Some situations, however, make impedance direction-dependent, which calls for a directed graph that allows distinct costs per orientation of the same connection — because of slope, stairs, controlled crossings, or circulation restrictions. This distinction changes the set of feasible paths considered when computing $c(o,d)$.
 

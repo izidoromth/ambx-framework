@@ -5,63 +5,77 @@ The framework fixes neither which environmental variables alter the network nor 
 
 \subsubsection{Scenarios}
 
+\mth{The mechanism operates on the weighted graph $G=(V,E,w)$ introduced in Section~\ref{sec:mobility_graphs}, and it acts on exactly one element of that tuple, the weight function $w$. Vertices, edges and the topology connecting them stay fixed. A finite factor only changes the cost of the edges it covers, while an infinite factor makes its edge impassable and removes from consideration every path that crosses it. This is what allows a difference between scenarios to be attributed to the environmental layer rather than to any change in the representation of the territory.}
+
 The network is evaluated in two states. In the \textbf{typical scenario}, each edge weight ($W_{base}$) is the travel cost under normal conditions — the segment length divided by the mean speed adopted for the mode under analysis. In the \textbf{conditioned scenario}, weights are recomputed from the environmental layers ($C$), producing $W_{cond}$ for each edge.
 
-Comparing the two states isolates the effect of the disruption: any difference in accessibility indicators is attributed to the cost change introduced by the environmental layers.
+\mth{Writing the two weight assignments as $w_{typ}(e) = W_{base}(e)$ and $w_{cond}(e) = W_{base}(e) \cdot m(e)$, where $m(e)$ is the factor produced by the mechanism for edge $e$, the minimum cost of the typical scenario is $c_{typ}(o,d) = \min_{p \in \mathcal{P}(o,d)} \sum_{e \in p} w_{typ}(e)$ and that of the conditioned scenario is $c_{cond}(o,d) = \min_{p \in \mathcal{P}_{cond}(o,d)} \sum_{e \in p} w_{cond}(e)$. The vertices, the edges and their connections are identical in both scenarios, as are the origins and the destinations, so the two minima differ only through the edge weights. A finite factor raises the cost of the paths that use its edge and leaves $\mathcal{P}(o,d)$ intact. An infinite factor interdicts its edge and shrinks $\mathcal{P}(o,d)$ to the paths that avoid it.}
 
 \subsubsection{Cost modifiers}
 
-The core element of the mechanism is the \emph{cost modifier}. Each modifier is a function that takes the value of a layer at a point on the edge and returns a multiplicative factor:
+\mth{The core element of the mechanism is the \emph{cost modifier}. A scenario may chain several modifiers, and the subscript $j$ identifies the modifier and the layers it reads. The conditioned weight of an edge is its typical weight multiplied by the factor that each modifier assigns to the edge:}
 
 \begin{equation}
-  f(v) \rightarrow \mathbb{R}^{+}
+  W_{cond}(e) = W_{base}(e) \times \prod_{j=1}^{n} F_j(e).
 \end{equation}
 
-where $v$ is the value sampled from the layer at that point. The factor $f$ may exceed 1 (penalization), fall below 1 (attenuation), or be infinite (interdiction). A single construct covers all three cases.
+\mth{The factor of a modifier reduces the values read along the edge, and it takes two forms according to how many layers the modifier reads:}
 
-A modifier never receives the whole edge: it is applied to values sampled along it. Sampling strategy and factor aggregation are declared separately, so phenomena with different spatial distributions are handled by the same mechanism.
+\begin{equation}
+  F_j(e) = \bigoplus_{k=1}^{q_j}
+  \begin{cases}
+    f_j\big(v_{\ell_j}(x_k)\big), & \text{simple, one layer}\\[4pt]
+    f_j\big(v_{\ell_{j,1}}(x_k), \dots, v_{\ell_{j,m_j}}(x_k)\big), & \text{composite, several layers at once}
+  \end{cases}
+\end{equation}
+
+\mth{where $x_1, \dots, x_{q_j}$ are the points sampled along edge $e$, $v_{\ell_{j,r}}(x_k)$ is the value of the $r$-th layer at $x_k$, and $\bigoplus$ is the reduction by maximum or by length-weighted mean. The factor may exceed 1 (penalization), fall below 1 (attenuation), or be infinite (interdiction).}
+
+\mth{The example follows the edge that runs through the hot stretch. Its heat modifier is the simple case of the equation, reading the heat raster alone, and at a hot point the function returns a factor above one, so the heated part costs more to cross.}
+
+\mth{The pieces of this expression are set separately. The sample points $x_k$ and their count $q_j$ follow from the sampling strategy, the reading of $v_{\ell}(x_k)$ depends on the layer's representation, the reduction $\bigoplus$ collapses the per-point factors into one per edge, and the product over $j$ chains the modifiers. The following subsections describe each piece in turn.}
 
 \subsubsection{Sampling}
 
-Two sampling strategies are available, and the choice trades cost for fidelity. \textbf{Midpoint} queries the layer at the edge midpoint and applies a single factor to the entire edge, which is fast but inaccurate when the edge crosses a boundary. \textbf{Segments} places $n$ equidistant points along the edge, including both endpoints, and reads the layer at each; the value of $n$ is a parameter, defaulting to four.
+\mth{The sample points $x_k$ and their count $q_j$ come from one of two sampling strategies, and the choice trades cost for fidelity.} \textbf{Midpoint} queries the layer at the edge midpoint and applies a single factor to the entire edge, which is fast but inaccurate when the edge crosses a boundary. \textbf{Segments} places $q_j$ equidistant points along the edge, including both endpoints, and reads the layer at each; the value of $q_j$ is a parameter, defaulting to four.
 
 The distinction matters most for long edges, which are common in peripheries where blocks are large. A single edge can span several hundred meters and cross more than one thermal or topographic zone. Sampling only its midpoint may place the entire segment in the wrong class.
 
+\mth{In the example, the edge spans hot and cool pixels. Its midpoint falls on a cool pixel, so midpoint sampling reads a single cool value, and the function returns a factor of one for the whole edge. Segment sampling reads several pixels, and the function returns a factor above one only at the hot points.}
+
 \subsubsection{Reading the layers}
 
-How a layer is queried depends on the nature of the data.
+\mth{How the value $v_{\ell}(x_k)$ of the equation is obtained depends on the representation of the layer.}
 
-\textbf{Continuous data} (rasters) are sampled at the chosen points. Each point takes the value of the pixel containing it. Points landing on a nodata pixel leave the cost unchanged at that location rather than propagating a missing value into the cost, so an incomplete raster degrades coverage instead of corrupting the network.
+\textbf{Continuous data} (rasters) are sampled at the chosen points. Each point takes the value of the pixel containing it. Points landing on a nodata pixel leave the cost unchanged at that location rather than propagating a missing value into the cost, so an incomplete raster degrades coverage instead of corrupting the network. \mth{The heat raster is read this way. Each sampled point takes the value of the pixel containing it, and the function returns a higher factor for the points on hot pixels.}
 
 \textbf{Discrete data} (vector polygons) are queried by intersection. The edge is partitioned at every point where a polygon boundary crosses it, and each resulting sub-segment receives the factor of the polygon covering it. Sub-segments outside any polygon keep the original cost. Where polygons overlap, the \emph{largest} factor among them applies to the overlap, so a region mapped by two hazard layers is governed by the more restrictive one.
 
 \subsubsection{Aggregation and interdiction}
 
-The factors obtained along an edge must be reduced to a single value for the whole edge. The framework offers two reductions:
+\mth{The operator $\bigoplus$ in the equation reduces the factors obtained along an edge to a single value for the whole edge.} The framework offers two reductions:
 
 \begin{itemize}
   \item \textbf{Maximum}: adopts the most restrictive factor observed along the segment, treating the edge by its worst case. This is conservative and appropriate when the sample is small.
   \item \textbf{Length-weighted mean}: each sub-segment pays its own factor, and the mean is weighted by extent. This is more faithful on long edges crossing heterogeneous regions.
 \end{itemize}
 
-Infinite factors receive separate treatment. Assigning $f = \infty$ to a sub-segment declares it impassable: the cost of any path crossing it becomes infinite, and routing prefers alternatives. Interdiction is not a high cost but a statement that crossing is not viable in that scenario — the appropriate treatment for phenomena that block the road rather than delay it, such as a landslide burying the segment. When no alternative exists, the cell reaches no destination at all, a situation recorded as access loss.
+\mth{Part of the edge lies on hot pixels, and there the two reductions diverge. The maximum adopts the factor of the hottest point for the whole edge. The length-weighted mean lets each stretch pay its own factor, so a short hot stretch matters less.}
+
+Infinite factors receive separate treatment. Assigning $f = \infty$ to a sub-segment declares it impassable. The cost of any path crossing it becomes infinite, and routing prefers alternatives. Interdiction is not a high cost but a statement that crossing is not viable in that scenario — the appropriate treatment for phenomena that block the road rather than delay it, such as a landslide burying the segment. When no alternative exists, the cell reaches no destination at all, a situation recorded as access loss.
 
 \subsubsection{Composition}
 
-When more than one environmental layer affects the same edge, modifiers are applied in sequence and the result accumulates multiplicatively:
+\mth{The product over $j$ in the cost-modifier equation applies the modifiers in sequence, each receiving the cost produced by the previous one.} Because multiplication commutes, the order does not change the numeric result, but it changes how the process reads, which matters when attributing an accessibility change to a specific layer.
 
-\begin{equation}
-  W_{cond} = W_{base} \times f_1 \times f_2 \times \cdots \times f_n
-\end{equation}
-
-Each step receives the cost produced by the previous one. Because multiplication commutes, the order does not change the numeric result, but it changes how the process reads, which matters when attributing an accessibility change to a specific layer.
-
-This composition admits two arrangements. In \emph{simple rules}, each modifier queries one layer independently and chaining happens across rules. In \emph{composite rules}, several layers are queried at the same point on the edge and the factor is computed jointly, allowing one layer's effect to depend on another's value.
+This composition admits two arrangements. In \emph{simple rules}, each modifier queries one layer independently and chaining happens across rules. In \emph{composite rules}, several layers are queried at the same point on the edge and the factor is computed jointly, allowing one layer's effect to depend on another's value. \mth{In practice, a composite rule returns one factor that already encodes the interaction of its layers, as the case study does, and the product accumulates across rules alone. In the example, the shaded part of the same edge also reads the vegetation layer, whose factor falls below one. Two simple rules would chain the heat factor and the vegetation factor, each sampling the edge on its own. A composite rule reads both layers at the same point, and the function returns one factor from their values, whatever interaction its author encoded.}
 
 The distinction shapes how the two arrangements are built. Each simple rule samples the edge on its own, so two chained rules may read their values at different positions along the same segment. A composite rule samples all its layers at identical locations before aggregating, which preserves the spatial correspondence between their values.
 
 \subsubsection{Recalculation and indicators}
 
-With conditioned costs defined, a least-cost path algorithm runs over the graph, producing travel-time matrices for both scenarios. From these, the indicators described in Section~\ref{subsec:territorial_modelling} are computed: the mean time to reach the $k$ nearest POIs of each category (PTh), the inequality of its distribution (index G), and the share of the population served within a threshold (F15).
+\mth{With conditioned costs defined, an $A^*$ search with a Euclidean-distance heuristic runs over the graph, producing travel-time matrices for both scenarios.} From these, the framework computes the indicators described in Section~\ref{subsec:territorial_modelling}, the mean time to reach the $k$ nearest POIs of each category (PTh), the inequality of its distribution (index G), and the share of the population served within a threshold (F15).
 
-The scenario comparison adds per-cell time variation and \emph{access loss}: cells reaching no POI under the conditioned scenario receive infinite time and are accounted for separately. They are not an extreme case of high time but the absence of access, and treating them as a numeric value would distort any mean or inequality index computed over the remainder.
+\mth{Under the heat alone, the edge costs more to cross, and the route to the clinic grows. The composite reads the shade at the same point as the heat, lowering the factor on the shaded part, so the route grows less. The shade removes part of the delay, which is the attenuation the case study reports.}
+
+The scenario comparison adds per-cell time variation and \emph{access loss}. Cells reaching no POI under the conditioned scenario receive infinite time and are accounted for separately. They are not an extreme case of high time but the absence of access, and treating them as a numeric value would distort any mean or inequality index computed over the remainder.
