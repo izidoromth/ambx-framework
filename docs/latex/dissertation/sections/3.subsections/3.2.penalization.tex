@@ -31,8 +31,6 @@ The network is evaluated in two states. In the \textbf{typical scenario}, each e
 
 \mth{where $x_1, \dots, x_{q_j}$ are the points sampled along edge $e$, $v_{\ell_{j,r}}(x_k)$ is the value of the $r$-th layer at $x_k$, and $\bigoplus$ is the reduction by maximum or by length-weighted mean. The factor may exceed 1 (penalization), fall below 1 (attenuation), or be infinite (interdiction).}
 
-\mth{The example follows the edge that runs through the hot stretch. Its heat modifier is the simple case of the equation, reading the heat raster alone, and at a hot point the function returns a factor above one, so the heated part costs more to cross.}
-
 \mth{The pieces of this expression are set separately. The sample points $x_k$ and their count $q_j$ follow from the sampling strategy, the reading of $v_{\ell}(x_k)$ depends on the layer's representation, the reduction $\bigoplus$ collapses the per-point factors into one per edge, and the product over $j$ chains the modifiers. The following subsections describe each piece in turn.}
 
 \subsubsection{Sampling}
@@ -41,13 +39,11 @@ The network is evaluated in two states. In the \textbf{typical scenario}, each e
 
 The distinction matters most for long edges, which are common in peripheries where blocks are large. A single edge can span several hundred meters and cross more than one thermal or topographic zone. Sampling only its midpoint may place the entire segment in the wrong class.
 
-\mth{In the example, the edge spans hot and cool pixels. Its midpoint falls on a cool pixel, so midpoint sampling reads a single cool value, and the function returns a factor of one for the whole edge. Segment sampling reads several pixels, and the function returns a factor above one only at the hot points.}
-
 \subsubsection{Reading the layers}
 
 \mth{How the value $v_{\ell}(x_k)$ of the equation is obtained depends on the representation of the layer.}
 
-\textbf{Continuous data} (rasters) are sampled at the chosen points. Each point takes the value of the pixel containing it. Points landing on a nodata pixel leave the cost unchanged at that location rather than propagating a missing value into the cost, so an incomplete raster degrades coverage instead of corrupting the network. \mth{The heat raster is read this way. Each sampled point takes the value of the pixel containing it, and the function returns a higher factor for the points on hot pixels.}
+\textbf{Continuous data} (rasters) are sampled at the chosen points. Each point takes the value of the pixel containing it. Points landing on a nodata pixel leave the cost unchanged at that location rather than propagating a missing value into the cost, so an incomplete raster degrades coverage instead of corrupting the network.
 
 \textbf{Discrete data} (vector polygons) are queried by intersection. The edge is partitioned at every point where a polygon boundary crosses it, and each resulting sub-segment receives the factor of the polygon covering it. Sub-segments outside any polygon keep the original cost. Where polygons overlap, the \emph{largest} factor among them applies to the overlap, so a region mapped by two hazard layers is governed by the more restrictive one.
 
@@ -60,22 +56,38 @@ The distinction matters most for long edges, which are common in peripheries whe
   \item \textbf{Length-weighted mean}: each sub-segment pays its own factor, and the mean is weighted by extent. This is more faithful on long edges crossing heterogeneous regions.
 \end{itemize}
 
-\mth{Part of the edge lies on hot pixels, and there the two reductions diverge. The maximum adopts the factor of the hottest point for the whole edge. The length-weighted mean lets each stretch pay its own factor, so a short hot stretch matters less.}
-
 Infinite factors receive separate treatment. Assigning $f = \infty$ to a sub-segment declares it impassable. The cost of any path crossing it becomes infinite, and routing prefers alternatives. Interdiction is not a high cost but a statement that crossing is not viable in that scenario — the appropriate treatment for phenomena that block the road rather than delay it, such as a landslide burying the segment. When no alternative exists, the cell reaches no destination at all, a situation recorded as access loss.
 
 \subsubsection{Composition}
 
 \mth{The product over $j$ in the cost-modifier equation applies the modifiers in sequence, each receiving the cost produced by the previous one.} Because multiplication commutes, the order does not change the numeric result, but it changes how the process reads, which matters when attributing an accessibility change to a specific layer.
 
-This composition admits two arrangements. In \emph{simple rules}, each modifier queries one layer independently and chaining happens across rules. In \emph{composite rules}, several layers are queried at the same point on the edge and the factor is computed jointly, allowing one layer's effect to depend on another's value. \mth{In practice, a composite rule returns one factor that already encodes the interaction of its layers, as the case study does, and the product accumulates across rules alone. In the example, the shaded part of the same edge also reads the vegetation layer, whose factor falls below one. Two simple rules would chain the heat factor and the vegetation factor, each sampling the edge on its own. A composite rule reads both layers at the same point, and the function returns one factor from their values, whatever interaction its author encoded.}
+This composition admits two arrangements. In \emph{simple rules}, each modifier queries one layer independently and chaining happens across rules. In \emph{composite rules}, several layers are queried at the same point on the edge and the factor is computed jointly, allowing one layer's effect to depend on another's value. \mth{In practice, a composite rule returns one factor that already encodes the interaction of its layers, as the case study does, and the product accumulates across rules alone.}
 
 The distinction shapes how the two arrangements are built. Each simple rule samples the edge on its own, so two chained rules may read their values at different positions along the same segment. A composite rule samples all its layers at identical locations before aggregating, which preserves the spatial correspondence between their values.
 
 \subsubsection{Recalculation and indicators}
 
-\mth{With conditioned costs defined, an $A^*$ search with a Euclidean-distance heuristic runs over the graph, producing travel-time matrices for both scenarios.} From these, the framework computes the indicators described in Section~\ref{subsec:territorial_modelling}, the mean time to reach the $k$ nearest POIs of each category (PTh), the inequality of its distribution (index G), and the share of the population served within a threshold (F15).
-
-\mth{Under the heat alone, the edge costs more to cross, and the route to the clinic grows. The composite reads the shade at the same point as the heat, lowering the factor on the shaded part, so the route grows less. The shade removes part of the delay, which is the attenuation the case study reports.}
+\mth{With conditioned costs defined, an $A^*$ search with a Euclidean-distance heuristic runs over the graph, producing travel-time matrices for both scenarios.} From these, the framework computes the indicators described in Section~\ref{subsubsec:indicadores}: the mean time to reach the $k$ nearest POIs of each category (PTh), the inequality of its distribution (index G), and the share of the population served within a threshold (F15).
 
 The scenario comparison adds per-cell time variation and \emph{access loss}. Cells reaching no POI under the conditioned scenario receive infinite time and are accounted for separately. They are not an extreme case of high time but the absence of access, and treating them as a numeric value would distort any mean or inequality index computed over the remainder.
+
+\subsubsection{Illustrative examples}
+
+\mth{Figure~\ref{fig:penalty-example} shows an edge with a base travel time of 60 seconds. The figure marks three points: the two endpoints and the intersection with the polygon boundary. These points delimit two equal-length sub-segments, one inside the polygon and one outside. Suppose the modifier assigns a factor of $1.50$ inside the polygon and $1.00$ outside it. Maximum aggregation applies $1.50$ to the whole edge, giving 90 seconds. The length-weighted mean applies each factor over half the edge, giving a factor of $1.25$ and a traversal time of 75 seconds.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[page=1,width=\linewidth]{figs/penalty-example.pdf}
+  \caption{Maximum and length-weighted aggregation of a finite flood penalty along a partially inundated edge.}
+  \label{fig:penalty-example}
+\end{figure}
+
+\mth{Figure~\ref{fig:composite-example} shows a composite modifier that reads temperature and vegetation at the same point on an edge. The figure shows a single sample point, queried in both rasters. At that point, an illustrative rule gives a heat factor of $1.08$ and multiplies it by a vegetation attenuation factor of $0.96$, yielding one local factor of approximately $1.04$. The framework repeats this joint evaluation at every sample point and then aggregates the resulting factors along the edge.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[page=2,width=\linewidth]{figs/penalty-example.pdf}
+  \caption{A composite modifier evaluates two raster values at the same location and returns a single local factor.}
+  \label{fig:composite-example}
+\end{figure}
