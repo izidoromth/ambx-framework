@@ -1,0 +1,79 @@
+name: Publish ambx
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Package index
+        type: choice
+        options:
+          - testpypi
+          - pypi
+        default: testpypi
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Build and validate distributions
+        shell: bash
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+          version=$(python - <<'PYTHON'
+          from email import message_from_bytes
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          wheel = next(Path("dist").glob("*.whl"))
+          with ZipFile(wheel) as archive:
+              metadata_path = next(p for p in archive.namelist() if p.endswith(".dist-info/METADATA"))
+              print(message_from_bytes(archive.read(metadata_path))["Version"])
+          PYTHON
+          )
+          if [[ "$GITHUB_REF" != "refs/tags/v$version" ]]; then
+            echo "::error::Run this workflow from tag v$version."
+            exit 1
+          fi
+      - name: Test installation outside the checkout
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/ambx"
+          "$RUNNER_TEMP/ambx/bin/python" -m pip install dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/ambx/bin/python" -m pip check
+          "$RUNNER_TEMP/ambx/bin/python" -c 'import ambx; print(ambx.__version__)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ambx-distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ambx-distributions
+          path: dist/
+      - name: Publish to TestPyPI
+        if: inputs.target == 'testpypi'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+      - name: Publish to PyPI
+        if: inputs.target == 'pypi'
+        uses: pypa/gh-action-pypi-publish@release/v1

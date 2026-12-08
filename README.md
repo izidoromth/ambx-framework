@@ -252,4 +252,4 @@ então, comparar ou cruzar com dados socioeconômicos).
 
 ## Licença
 
-Este projeto é parte de uma dissertação de mestrado em andamento.
+A biblioteca ambx (`scripts/ambx/`) é licenciada sob a [GNU Affero General Public License, versão 3](LICENSE) (`AGPL-3.0-only`). Esta licença se aplica ao código da biblioteca.

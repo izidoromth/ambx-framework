@@ -1,18 +1,35 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "ambx"
 version = "0.2.0"
 description = "Framework para avaliação da acessibilidade urbana sob perturbações ambientais"
+readme = "README.md"
 requires-python = ">=3.10"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = [
+    "geopandas>=1.0",
+    "networkx>=3",
+    "numpy>=1.26",
+    "osmnx>=2",
+    "pandas>=2",
+    "pyarrow>=14",
+    "rasterio>=1.4",
+    "shapely>=2",
+]
+
+[project.urls]
+Repository = "https://github.com/izidoromth/ambx-framework"
 
 [tool.setuptools]
 package-dir = {"" = "scripts"}
 
 [tool.setuptools.packages.find]
 where = ["scripts"]
+include = ["ambx", "ambx.*"]
 
 [tool.ruff]
 # Os notebooks são artefatos exploratórios e dependem de estado compartilhado
