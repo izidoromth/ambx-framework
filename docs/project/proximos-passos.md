@@ -11,19 +11,19 @@ Checklist único para a revisão antes da banca. Os caminhos de seções são re
 
 ## Método, dados e reprodutibilidade
 
-- [ ] **Detalhar a metodologia (3).** Indicar os insumos, fontes possíveis, pré-processamento e algoritmos, com remissão às subseções. Informar onde o ambx está disponível e quais versões, dados, configurações e comandos permitem reproduzir os dois estudos.
-- [ ] **Desenhar o mecanismo (3.2).** Mostrar aresta, amostragem raster e vetorial, valor amostrado, função de penalização, composição de camadas e agregação na aresta. Identificar e citar o algoritmo de menor custo usado nas execuções.
+
+- [ ] **Completar a metodologia e a reprodutibilidade (3).** Completar a documentação das fontes e dos pré-processamentos específicos e informar onde o ambx está disponível, com versões, dados, configurações e comandos para reproduzir os dois estudos.
 - [ ] **Documentar fontes (4).** Criar uma seção própria para origem, versão ou data e papel dos insumos. Conferir as referências do OSM, Landsat 8/9 (`ST_TRAD`), inventário vegetal do IPPUC, SGB/CPRM (já há citação do zoneamento), GeoPOA e Censo 2022. Incluir a referência metodológica de Moran bivariado na análise socioeconômica.
 - [ ] **Explicitar o SDI (4).** Descrever fórmula e campos censitários de cada eixo, transformações, inversão da renda, normalização por município, pesos iguais e interpolação após o cálculo no setor. Explicar como o analfabetismo dos responsáveis pelos domicílios representa a dimensão educacional e quais são os limites dessa proxy.
-- [ ] **Revisar aplicabilidade (3.3).** Discutir o desenho com a orientação e avaliar, se houver tempo, um cenário que exerça a combinação raster + vetor.
+- [ ] **Revisar a cobertura dos cenários com a orientação (3.3).** Avaliar, se houver tempo, um cenário que combine raster e vetor.
 - [ ] **Completar limitações (6).** Discutir granularidade temporal (dias e horários), a direção esperada do viés da calibração térmica em adultos jovens saudáveis e a escolha de um único evento no cenário de deslizamento.
 
 ## Redação e acabamento
 
-- [ ] **Resumo e introdução.** Rever `travel network` no resumo. Conferir 70%, 1% e 62% contra `BRAND2021102764`. Decidir como explicitar a contribuição para a discussão de equidade e destacar a modelagem e composição dos efeitos ambientais como contribuição própria. Evidenciar o caráter computacional ao longo do texto.
-- [ ] **Notação e comentários (2, 4 e 5).** Integrar o índice de categoria ao PTh e retirar `\ric{$i$}?`. Distinguir o número de POIs do coeficiente térmico, por exemplo usando `k` e `\beta_T`. Retirar a anotação oculta sobre a tabela de trabalhos relacionados, que já está explicada no texto.
+- [ ] **Conferir a redação e os números da introdução.** Verificar 70%, 1% e 62% contra `BRAND2021102764` e revisar se o papel da equidade e da modelagem ambiental está claro ao longo do texto.
+- [ ] **Distinguir os dois usos de `k` (4 e 5).** Usar símbolos diferentes para o número de POIs e o coeficiente térmico.
 
-O histórico da rodada antiga fica em [comentarios-orientador.md](comentarios-orientador.md). A troca para *Applicability* e a apresentação de resultados observados já estão atendidas. A rodada atual veio de `MatheusIzidoroDissertacao.zip`.
+O histórico da rodada antiga fica em [comentarios-orientador.md](comentarios-orientador.md). A rodada atual veio de `MatheusIzidoroDissertacao.zip`.
 
 ## Ajustes de implementação a avaliar depois da revisão
 

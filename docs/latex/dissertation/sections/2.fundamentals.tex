@@ -61,7 +61,7 @@ For walking, a simple and widely used model defines $w(e)$ as travel time, estim
 \begin{equation}
     c(o,d) = \min_{p} \sum_{e \in p} w(e),
 \end{equation}
-with $p \in \mathcal{P}(o,d)$, the set of feasible paths between $o$ and $d$. Algorithmically, this value is obtained by classical shortest-path methods such as Dijkstra's algorithm~\cite{cormen01introduction} or heuristic variants such as $A^*$, depending on graph properties and performance requirements.
+with $p \in \mathcal{P}(o,d)$, the set of feasible paths between $o$ and $d$. \mth{Dijkstra's algorithm explores vertices in order of accumulated cost~\cite{cormen01introduction}. The $A^*$ algorithm prioritizes each vertex by the cost accumulated from the origin plus an estimate of the remaining cost to the destination~\cite{Hart1968Formal}. This estimate guides the search toward the destination. For the estimate to be admissible, it must not exceed the true remaining cost.}
 
 Changes in travel conditions are represented in the network either as continuous impedance changes or as circulation restrictions that make certain segments unavailable. Both modify the feasible paths between origins and destinations, and therefore the estimated minimum costs. A pair $(o,d)$ may even become unreachable.
 

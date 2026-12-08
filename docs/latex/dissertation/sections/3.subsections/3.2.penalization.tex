@@ -68,7 +68,7 @@ The distinction shapes how the two arrangements are built. Each simple rule samp
 
 \subsubsection{Recalculation and indicators}
 
-\mth{With conditioned costs defined, an $A^*$ search with a Euclidean-distance heuristic runs over the graph, producing travel-time matrices for both scenarios.} From these, the framework computes the indicators described in Section~\ref{subsubsec:indicadores}: the mean time to reach the $k$ nearest POIs of each category (PTh), the inequality of its distribution (index G), and the share of the population served within a threshold (F15).
+\mth{The framework uses $A^*$~\cite{Hart1968Formal} to compute origin--destination travel-time matrices for both scenarios. The heuristic estimates the remaining time as the Euclidean distance to the destination divided by the configured walking speed.} From these, the framework computes the indicators described in Section~\ref{subsubsec:indicadores}: the mean time to reach the $k$ nearest POIs of each category (PTh), the inequality of its distribution (index G), and the share of the population served within a threshold (F15).
 
 The scenario comparison adds per-cell time variation and \emph{access loss}. Cells reaching no POI under the conditioned scenario receive infinite time and are accounted for separately. They are not an extreme case of high time but the absence of access, and treating them as a numeric value would distort any mean or inequality index computed over the remainder.
 
