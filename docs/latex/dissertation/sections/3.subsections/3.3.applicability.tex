@@ -1,13 +1,11 @@
 \subsection{Applicability}
 \label{subsec:applicability}
 
-This section states the criterion by which the scenarios were selected. The mechanism must handle environmental evidence in several forms, and each scenario instantiates one of them.
+\mth{To demonstrate the applicability of the framework, we designed two case studies in which different environmental conditions affect pedestrian access. We selected the scenarios in each city to exercise distinct capabilities of the mechanism described in Section~\ref{sec:penalization}, from processing different types of environmental data to modeling changes in traversal cost and network closures. This subsection explains the rationale for this selection and identifies which capabilities the case studies demonstrate.}
 
-\subsubsection{Selection Criterion}
+\subsubsection{Scenario Selection}
 
-The mechanism varies along three axes: whether the environmental layer is continuous or discrete, whether several layers are read independently or jointly at the same location, and whether the effect is a penalization or an interdiction. Each scenario instantiates one combination of these values, and the set was chosen so that each axis appears at both of its values.
-
-Several scenarios run on the same city and differ only in the layers they declare, so the variation in behavior follows from configuration.
+\mth{The selection covers three aspects of the mechanism: the representation of environmental data, the composition of layers, and the effect on the network. Curitiba provides continuous raster data and scenarios that evaluate temperature and vegetation jointly. Porto Alegre provides discrete hazard polygons and scenarios that apply rules in sequence. Together, the cases show how the framework handles finite changes in traversal cost and closures that can make destinations unreachable. Within each city, scenarios share the underlying network and differ in the environmental layers or rules applied to it.}
 
 \subsubsection{Coverage of the Mechanism}
 
