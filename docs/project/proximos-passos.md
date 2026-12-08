@@ -12,7 +12,8 @@ Checklist único para a revisão antes da banca. Os caminhos de seções são re
 ## Método, dados e reprodutibilidade
 
 
-- [ ] **Completar a metodologia e a reprodutibilidade (3).** Completar a documentação das fontes e dos pré-processamentos específicos e informar onde o ambx está disponível, com versões, dados, configurações e comandos para reproduzir os dois estudos.
+- [ ] **Documentar insumos e pré-processamento (3).** Descrever as fontes dos dados e as etapas específicas de preparação dos insumos.
+- [ ] **Documentar a reprodução dos estudos de caso (3).** Informar onde o ambx está disponível e indicar as versões, os dados, as configurações e os comandos necessários para reproduzir os dois estudos.
 - [ ] **Documentar fontes (4).** Criar uma seção própria para origem, versão ou data e papel dos insumos. Conferir as referências do OSM, Landsat 8/9 (`ST_TRAD`), inventário vegetal do IPPUC, SGB/CPRM (já há citação do zoneamento), GeoPOA e Censo 2022. Incluir a referência metodológica de Moran bivariado na análise socioeconômica.
 - [ ] **Explicitar o SDI (4).** Descrever fórmula e campos censitários de cada eixo, transformações, inversão da renda, normalização por município, pesos iguais e interpolação após o cálculo no setor. Explicar como o analfabetismo dos responsáveis pelos domicílios representa a dimensão educacional e quais são os limites dessa proxy.
 - [ ] **Revisar a cobertura dos cenários com a orientação (3.3).** Avaliar, se houver tempo, um cenário que combine raster e vetor.
