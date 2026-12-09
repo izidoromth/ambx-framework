@@ -79,6 +79,19 @@ O ZIP baixado e os arquivos extraídos ficam no cache local `scripts/etl/cache_a
 > (`lst` + modificador de verde) descontaria o custo também em pontos amenos,
 > onde o calor não é um problema — por isso esse cenário não existe.
 
+## Usar POIs de um extrato do OpenStreetMap
+
+O workflow aceita um GeoParquet local de POIs quando o YAML da cidade informa \`poi_file\`. O arquivo precisa ter geometria, CRS, \`name\` e \`category\`, com as quatro categorias padrão do ambx. A regra de preparo consulta o Overpass para os POIs somente se esse campo estiver ausente. A malha e a rede continuam usando o fluxo habitual, que pode reutilizar o cache do OSMnx.
+
+Para gerar os arquivos, baixe o [extrato Sul da Geofabrik](https://download.geofabrik.de/south-america/brazil/sul.html) e execute:
+
+\`\`\`bash
+uv pip install osmium
+python scripts/etl/extract_osm_pois.py /caminho/sul-261208.osm.pbf data/processed/osm/261208 workflow/config/curitiba.yaml workflow/config/porto_alegre.yaml
+\`\`\`
+
+O extrator aplica o buffer de cada YAML, registra os identificadores OSM e grava a data do snapshot e os filtros em \`source.json\`. Use \`poi_file: data/processed/osm/261208/curitiba.parquet\` no YAML de Curitiba e o equivalente para Porto Alegre. Para preservar uma execução anterior, defina novos \`output_dir\` mantendo o nome da cidade como último componente, por exemplo \`results/osm-261208/curitiba\`.
+
 ## Verificar uma execução
 
 Use `--dry-run` para verificar as regras sem gerar resultados:

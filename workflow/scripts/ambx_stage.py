@@ -43,7 +43,7 @@ from ambx.network import (
     snap_grid_to_network,
 )
 from ambx.penalties import PenaltyRule, compose_penalties
-from ambx.pois import get_pois
+from ambx.pois import DEFAULT_CATEGORIES, get_pois
 from ambx.routing import routing_matrix, snap_pois_to_network
 
 
@@ -65,7 +65,14 @@ def resolve_penalty_function(name):
 def prepare(a):
     c = cfg(a.config)
     grid = generate_grid(c["location"], GridFormat(c["grid_format"]), c["cell_size"])
-    pois = get_pois(c["location"], buffer=c["poi_buffer"])
+    poi_file = c.get("poi_file")
+    if poi_file:
+        pois = gpd.read_parquet(poi_file).to_crs(4326)
+    else:
+        pois = get_pois(c["location"], buffer=c["poi_buffer"])
+    missing = DEFAULT_CATEGORIES.keys() - set(pois["category"])
+    if missing:
+        raise ValueError(f"Categorias de POIs ausentes para {c['city']}: {sorted(missing)}")
     graph = add_travel_time(project_network(get_network(c["location"], c["network_type"])), c["walk_speed_kph"])
     snapped = snap_grid_to_network(grid, graph, max_distance=c["max_snap_distance"], projected=False)
     pois_snapped = snap_pois_to_network(pois, graph)

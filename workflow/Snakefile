@@ -41,6 +41,8 @@ rule all:
 
 
 rule prepare:
+    input:
+        [config["poi_file"]] if config.get("poi_file") else []
     output:
         grid=f"{OUT_DIR}/prepared/grid.parquet",
         pois=f"{OUT_DIR}/prepared/pois.parquet",
