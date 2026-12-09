@@ -28,7 +28,8 @@ DEFAULT_CATEGORIES: dict[str, dict[str, Any]] = {
     },
     "transportation": {
         "amenity": ["bus_station"],
-        "public_transport": ["station", "stop_position"],
+        "highway": ["bus_stop"],
+        "public_transport": ["station", "stop_position", "platform"],
         "railway": ["station", "halt"],
     },
     "food": {
