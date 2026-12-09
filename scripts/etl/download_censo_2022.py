@@ -69,7 +69,7 @@ FILES = {
 DICTIONARIES = {
     "census": (
         f"{URL_BASE}/Agregados_por_Setores_Censitarios/"
-        "dicionario_de_dados_agregados_por_setores_censitarios_20260520.xlsx"
+        "dicionario_de_dados_agregados_por_setores_censitarios_20261113.xlsx"
     ),
     "income": (
         f"{URL_BASE}/Agregados_por_Setores_Censitarios_Rendimento_do_Responsavel/"
