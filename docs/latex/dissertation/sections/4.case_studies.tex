@@ -29,7 +29,7 @@ Socioeconomic source & Census 2022 & same variables and aggregation \\
 \end{tabular}
 \end{table}
 
-The travel time of an edge is its length divided by the walking speed, which is held constant so that a change in cost reflects the environmental factor alone. Each cell is attached to the nearest network node, and cells whose centroid lies farther than 200 m from any node are discarded rather than assigned to a distant one. The threshold retains 3{,}855 cells in Curitiba and 3{,}065 in Porto Alegre. What it removes is demographically marginal: the discarded cells hold 0.7\% of the population in Curitiba and 1.6\% in Porto Alegre, so the analysis covers 99.3\% and 98.1\% of the resident population respectively. The excluded cells are those over water, parks, steep slopes and vacant land, where there is no pedestrian network to attach to.
+The travel time of an edge is its length divided by the walking speed, which is held constant so that a change in cost reflects the environmental factor alone. Each cell is attached to the nearest network node, and cells whose centroid lies farther than 200 m from any node are discarded rather than assigned to a distant one. The threshold retains 3{,}856 cells in Curitiba and 3{,}067 in Porto Alegre. What it removes is demographically marginal: the discarded cells hold 0.6\% of the population in Curitiba and 1.9\% in Porto Alegre, so the analysis covers 99.4\% and 98.1\% of the resident population respectively. The excluded cells are those over water, parks, steep slopes and vacant land, where there is no pedestrian network to attach to.
 
 \subsection{Curitiba: a continuous conditioning variable}
 \label{subsec:curitiba}
@@ -76,4 +76,25 @@ Correlation and regression treat cells as independent observations, which they a
 \subsection{Scope of the comparison}
 \label{subsec:scope-comparison}
 
-The two cities share the extraction rule for points of interest, the routing parameters and the indicator definitions, so a difference in their accessibility indicators reflects a difference in their territories and in their environmental layers. The coverage of the underlying crowdsourced map is not uniform, however. Curitiba contributes 975 public transport stop positions to the point set, against 121 in Porto Alegre, and this asymmetry propagates to the transportation category, which holds 1,012 points in Curitiba and 170 in Porto Alegre. Indicators for the remaining categories rest on comparable point counts. The transportation results are reported, but comparisons involving that category should be read with the mapping density of each city in mind rather than as a difference between the cities themselves.
+\mth{Both cities use the POI filters in Table~\ref{tab:poi-filters} and the same OpenStreetMap extract, dated 8 December 2026 and distributed by Geofabrik~\cite{GeofabrikSul20261208}. An object is selected for a category when it matches at least one of its listed tags. The pedestrian networks were prepared using the existing cached OSMnx queries. The extraction returns 4{,}358 transportation records in Curitiba and 1{,}991 in Porto Alegre. Of these, 996 and 122, respectively, are tagged as stop positions. These counts describe mapped objects. Multiple objects can represent a physical stop, and mapping coverage may differ between cities.}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{OpenStreetMap tags used to select points of interest by service category.}
+\label{tab:poi-filters}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+Category & Key & Values \\
+\midrule
+Education & \texttt{amenity} & \texttt{school}, \texttt{university}, \texttt{college}, \texttt{library}, \texttt{kindergarten} \\
+Food & \texttt{shop} & \texttt{supermarket}, \texttt{bakery}, \texttt{convenience}, \texttt{greengrocer}, \texttt{butcher} \\
+ & \texttt{amenity} & \texttt{marketplace} \\
+Health & \texttt{amenity} & \texttt{hospital}, \texttt{clinic}, \texttt{pharmacy}, \texttt{doctors} \\
+Transportation & \texttt{amenity} & \texttt{bus\_station} \\
+ & \texttt{highway} & \texttt{bus\_stop} \\
+ & \texttt{public\_transport} & \texttt{station}, \texttt{stop\_position}, \texttt{platform} \\
+ & \texttt{railway} & \texttt{station}, \texttt{halt} \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -5,6 +5,29 @@ This section reports what the framework produced when applied to the two cities.
 
 Two quantities are kept apart throughout. A conditioning layer either raises the cost of crossing an edge or removes it from the graph, and the two outcomes are not comparable. A cell whose time grew from 8 to 12 minutes remains served, while a cell that lost every path reaches nothing at all. The first is reported as an increase in travel time, the second as loss of access, and averaging them into a single number would hide the difference that matters.
 
+\mth{Table~\ref{tab:typical-indicators} presents the typical scenario in each city. Indicators are reported separately by service category. Mean PTh and G are weighted by population and summarize travel times for cells that can reach the category. F15 is the share of the population within the 15-minute threshold.}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Accessibility indicators by service category in the typical scenarios. F15 and G are reported on a scale from 0 to 1. Overall values are arithmetic means across the four service categories.}
+\label{tab:typical-indicators}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Curitiba} & \multicolumn{3}{c}{Porto Alegre} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Service & PTh (min) & F15 & G & PTh (min) & F15 & G \\
+\midrule
+Education & 8.9 & 0.921 & 0.271 & 9.4 & 0.858 & 0.352 \\
+Food & 10.9 & 0.810 & 0.351 & 12.4 & 0.726 & 0.380 \\
+Health & 10.9 & 0.821 & 0.297 & 14.3 & 0.673 & 0.432 \\
+Transportation & 7.6 & 0.879 & 0.466 & 8.6 & 0.843 & 0.492 \\
+\midrule
+\textbf{Overall} & 9.6 & 0.858 & 0.346 & 11.2 & 0.775 & 0.414 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \input{sections/5.subsections/5.1.thermal}
 \input{sections/5.subsections/5.2.flood}
 \input{sections/5.subsections/5.3.composition}
