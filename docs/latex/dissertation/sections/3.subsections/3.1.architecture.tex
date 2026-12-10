@@ -23,3 +23,12 @@ The urban territory is assembled from four data types that differ in geometry, r
   \item[Street network.] \mth{The pedestrian network is downloaded from OpenStreetMap as a walk graph and projected to a metric CRS, with vertices at intersections and edges along street segments. Each edge's base weight is a travel time, its length divided by a configurable walking speed.} Each cell centroid is attached to the nearest network vertex, and a maximum snap distance discards cells whose centroid lies too far from the network — a parameter that prevents a cell in an unmapped area from being routed through a vertex several kilometers away. Because this threshold removes cells from the analysis, it must be reported alongside the results.
   \item[Environmental layers.] Spatial layers that may be continuous, such as raster images, or discrete, such as vector polygons, mapping the climate or environmental phenomena under evaluation. A single scenario may stack several such layers. They are overlaid on the street network to adjust the travel cost of affected edges, as described in Section~\ref{sec:penalization}.
 \end{description}
+
+\mth{Figure~\ref{fig:layer-overlay} illustrates how continuous rasters and discrete polygons can be overlaid on the same street network. The framework samples these layers on network edges and applies configurable rules that can either increase or decrease edge traversal costs or even close links.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth]{figs/layer-overlay.pdf}
+  \caption{Overlay of environmental layers and the pedestrian network. The raster represents a continuous environmental value, while the polygons represent discrete classes. Network edges are highlighted according to the resulting rule: solid edges are penalized and dashed edges are closed.}
+  \label{fig:layer-overlay}
+\end{figure}
