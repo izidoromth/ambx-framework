@@ -31,13 +31,15 @@ Table~\ref{tab:cenarios} lists the seven conditioned scenarios by the capability
 \end{tabularx}
 \end{table}
 
-Three properties follow from the table.
+Together, the selected scenarios cover three aspects of the cost-modification mechanism.
 
-\textbf{Both branches of the modifier are exercised.} Curitiba samples continuous fields and Porto Alegre intersects polygon geometries, which are distinct implementation paths.
+\textbf{Environmental data representation.} Curitiba samples continuous fields and Porto Alegre intersects polygon geometries, which are distinct implementation paths.
 
-\textbf{Both outcomes of the cost function are exercised.} Flooding raises travel cost while preserving every connection, so all paths exist in both scenarios with a different weight. Landsliding makes segments impassable, and some origins lose access entirely. The framework reports the second separately, since it is an absence of access and not a slowdown.
+\textbf{Effects on the network.} Flooding raises travel cost while preserving every connection, so all paths exist in both scenarios with a different weight. Landsliding makes segments impassable, and some origins lose access entirely. The framework reports the second separately, since it is an absence of access and not a slowdown.
 
-\textbf{Composition appears in homogeneous and sequential form.} The \texttt{thermal+green} scenario reads two rasters at identical sampled points and returns a single factor, the thermal one multiplied by the shading reduction wherever vegetation is present. Sampling both layers at the same position is what requires a composite rule: two chained simple rules would each sample the segment independently and could read vegetation at a point whose temperature was read elsewhere. The \texttt{flood+landslide} scenario applies two vector rules in sequence, and the interdiction of one dominates the penalization of the other on shared edges.
+\mth{\textbf{Composition of modifiers.} In the notation of Section~\ref{sec:penalization}, \texttt{thermal} uses a single modifier ($n=1$), whose function $f_1$ converts the value read from the temperature raster into a local factor. The \texttt{thermal+green} scenario also uses one modifier ($n=1$). Its function $f_1$ combines temperature and vegetation ($m_1=2$) at each of four sample points ($q_1=4$). The local factors are aggregated into a single factor $F_1(e)$ for each edge $e$.}
+
+\mth{In \texttt{flood+landslide}, the flood and landslide layers are processed by two simple vector modifiers ($n=2$). Each modifier uses polygon intersections and applies its own function to the risk classes along the edge. The resulting factors, $F_1(e)$ for flooding and $F_2(e)$ for landslides, enter the product that adjusts the typical edge cost. When $F_2(e)$ is infinite, the edge is impassable regardless of the finite flood factor.}
 
 \subsubsection{Demonstrative Scenarios}
 

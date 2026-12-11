@@ -13,13 +13,13 @@ The network is evaluated in two states. In the \textbf{typical scenario}, each e
 
 \subsubsection{Cost modifiers}
 
-\mth{The core element of the mechanism is the \emph{cost modifier}. A scenario may chain several modifiers, and the subscript $j$ identifies the modifier and the layers it reads. The conditioned weight of an edge is its typical weight multiplied by the factor that each modifier assigns to the edge:}
+\mth{The core element of the mechanism is the \emph{cost modifier}. A scenario may chain several modifiers, each identified by the subscript $j$. The conditioned weight of an edge is its typical weight multiplied by the factor that each modifier assigns to the edge:}
 
 \begin{equation}
   W_{cond}(e) = W_{base}(e) \times \prod_{j=1}^{n} F_j(e).
 \end{equation}
 
-\mth{The factor of a modifier reduces the values read along the edge, and it takes two forms according to how many layers the modifier reads:}
+\mth{Here, $n$ is the number of modifiers applied in the scenario. Each modifier reads one or more layers and reduces the resulting values along the edge to a single factor. The expression takes two forms according to how many layers the modifier reads:}
 
 \begin{equation}
   F_j(e) = \bigoplus_{k=1}^{q_j}
@@ -29,7 +29,9 @@ The network is evaluated in two states. In the \textbf{typical scenario}, each e
   \end{cases}
 \end{equation}
 
-\mth{where $x_1, \dots, x_{q_j}$ are the points sampled along edge $e$, $v_{\ell_{j,r}}(x_k)$ is the value of the $r$-th layer at $x_k$, and $\bigoplus$ is the reduction by maximum or by length-weighted mean. The factor may exceed 1 (penalization), fall below 1 (attenuation), or be infinite (interdiction).}
+\mth{In this expression, $F_j(e)$ is the factor assigned by modifier $j$ to edge $e$, and $f_j$ is its penalty function, which converts the values read from its layers into a local factor. For a simple modifier, $\ell_j$ identifies its single layer and $v_{\ell_j}(x_k)$ is that layer's value at location $x_k$. For a composite modifier, $m_j$ is the number of layers, $\ell_{j,r}$ identifies its $r$-th layer, and $v_{\ell_{j,r}}(x_k)$ is the value of that layer at the same location. The index $k$ identifies one of the $q_j$ locations evaluated along the edge. The operator $\bigoplus$ reduces the local factors to one factor for the edge, using a maximum or a length-weighted mean. A factor may exceed 1 (penalization), fall below 1 (attenuation), or be infinite (interdiction).}
+
+\mth{The locations $x_k$ represent sampled points for raster and composite modifiers. For a simple vector modifier, they represent the sub-segments defined by polygon intersections, whose values and lengths determine the local factors and their aggregation.}
 
 \mth{The pieces of this expression are set separately. The sample points $x_k$ and their count $q_j$ follow from the sampling strategy, the reading of $v_{\ell}(x_k)$ depends on the layer's representation, the reduction $\bigoplus$ collapses the per-point factors into one per edge, and the product over $j$ chains the modifiers. The following subsections describe each piece in turn.}
 
